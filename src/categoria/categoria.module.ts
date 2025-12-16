@@ -1,14 +1,14 @@
-import { Module } from "@nestjs/common";
+import { forwardRef, Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
 import { Categoria } from "./entities/categoria.entity";
 import { CategoriaService } from "./services/categoria.service";
 import { CategoriaController } from "./controllers/categoria.controller";
 
-
-@Module({ 
-    imports: [TypeOrmModule.forFeature([Categoria])], 
+@Module({ // define que esta classe será a principal do Módulo
+    imports: [TypeOrmModule.forFeature([Categoria]),
+             forwardRef(()=> CategoriaModule)],
     providers: [CategoriaService],
     controllers: [CategoriaController],
-    exports: [],
+    exports: [CategoriaService],
 })
 export class CategoriaModule {}
